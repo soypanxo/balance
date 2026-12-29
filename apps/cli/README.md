@@ -99,7 +99,7 @@ due automatic charges and asks which manual ones you have paid.
 | `bal recurring list [--entity personal\|spa] [--due] [--include-inactive]` | List charges with their monthly status (charged / due / upcoming), type (auto/manual), entity and account. |
 | `bal recurring create [name] [amount] --day <1-31> --category <id> --account <name\|id> [--manual] [--usd <n> --rate <clp>]` | Create a charge — automatic by default, `--manual` for ones you pay yourself. Prompts interactively when args are omitted. |
 | `bal recurring edit <id\|name> [--amount\|--day\|--category\|--account\|--manual\|--auto\|--active\|--inactive]` | Edit a charge (interactive without flags). |
-| `bal recurring pay <id\|name> [--amount] [--date]` | Register a (manual) charge as paid now. |
+| `bal recurring pay <id\|name> [--amount] [--date]` | Register a (manual) charge as paid now. Names match active charges only. Use the UUID for a disabled charge. |
 | `bal recurring sync [--dry-run] [--yes] [--include-manual] [--entity]` | Register automatic charges that are due this month (catch-up). |
 | `bal recurring delete <id\|name>` | Delete a recurring charge. |
 

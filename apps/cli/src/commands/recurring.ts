@@ -57,9 +57,11 @@ function statusCell(status: string | undefined, autoCharge: boolean, isActive: b
 async function resolveCharge(
   client: Awaited<ReturnType<typeof getAuthedClient>>,
   ref: string,
+  nameScope: 'active' | 'all' = 'all',
 ): Promise<RecurringChargeDetailed> {
-  const all = await listRecurringDetailed(client, { includeInactive: true })
-  if (isUuid(ref)) {
+  const byId = isUuid(ref)
+  const all = await listRecurringDetailed(client, { includeInactive: byId || nameScope === 'all' })
+  if (byId) {
     const match = all.find((c) => c.id === ref)
     if (!match) fail(`No recurring charge with id ${ref}`)
     return match
@@ -360,7 +362,8 @@ function registerPay(group: Command): void {
     .option('--json', 'output JSON')
     .action(async (ref: string, opts: PayOptions) => {
       const client = await getAuthedClient()
-      const charge = await resolveCharge(client, ref)
+      // Match the default recurring list when paying by name.
+      const charge = await resolveCharge(client, ref, 'active')
       const interactive = isInteractive() && !opts.json
 
       if (opts.date && !isIsoDate(opts.date)) fail(`invalid --date: ${opts.date}`)
